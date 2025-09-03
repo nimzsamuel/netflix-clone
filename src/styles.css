@@ -1,0 +1,285 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #141414; /* Netflix dark background */
+  color: #fff;
+}
+
+/* App container */
+.app {
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.logo {
+  color: #e50914; /* Netflix red */
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.search-form-desktop {
+  display: none;
+}
+
+.search-input {
+  background: #333;
+  color: #fff;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 4px;
+}
+
+.menu-button {
+  display: block;
+  color: #fff;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-menu {
+  position: absolute;
+  top: 3.5rem;
+  right: 1rem;
+  background: #333;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+@media (min-width: 768px) {
+  .search-form-desktop {
+    display: block;
+  }
+  .menu-button,
+  .mobile-menu {
+    display: none;
+  }
+}
+
+/* Home */
+.home-container {
+  padding-top: 4rem; /* Space for fixed header */
+}
+
+/* Banner */
+.banner {
+  height: 70vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.banner-content {
+  position: absolute;
+  bottom: 0;
+  padding: 2rem;
+  background: linear-gradient(to top, #141414, transparent);
+  width: 100%;
+}
+
+.banner-title {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.banner-overview {
+  margin: 1rem 0;
+  max-width: 600px;
+  line-height: 1.5;
+  /* Truncate to 3 lines (similar to Tailwind's line-clamp-3) */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.play-button {
+  background: #e50914;
+  color: #fff;
+  padding: 0.5rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.play-button:hover {
+  background: #c40612;
+}
+
+/* Row */
+.row {
+  margin: 2rem 1rem;
+}
+
+.row-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.row-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 1rem;
+  scrollbar-width: none; /* Firefox */
+}
+
+.row-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* Movie Card */
+.movie-card {
+  position: relative;
+  min-width: 200px;
+  cursor: pointer;
+}
+
+.movie-poster {
+  width: 100%;
+  border-radius: 4px;
+}
+
+.movie-details {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.movie-title {
+  font-weight: bold;
+  color: #fff;
+}
+
+.movie-overview {
+  font-size: 0.875rem;
+  color: #fff;
+  /* Truncate to 4 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.movie-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.favorite-button {
+  background: #666;
+  color: #fff;
+  padding: 0.25rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.favorite-button:hover {
+  background: #555;
+}
+
+/* Search Results Grid */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 0 2rem;
+}
+
+@media (min-width: 768px) {
+  .movie-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .movie-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* Trailer Overlay */
+/* Replace the .trailer-overlay section in src/styles.css with this */
+.trailer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000; /* Higher z-index to ensure it’s above everything */
+}
+
+.youtube-player {
+  width: 90vw; /* 90% of viewport width */
+  height: 50.625vw; /* Maintain 16:9 aspect ratio (90 * 9/16) */
+  max-width: 1200px; /* Cap for large screens */
+  max-height: 675px; /* Cap for large screens */
+}
+
+@media (max-width: 768px) {
+  .youtube-player {
+    width: 95vw;
+    height: 53.4375vw; /* Maintain 16:9 aspect ratio */
+  }
+}
+
+.close-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.close-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  padding: 0 2rem;
+}
